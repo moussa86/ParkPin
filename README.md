@@ -1,4 +1,8 @@
-# ParkPin — Find My Car 🚗📍
+<p align="center">
+  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="ParkPin Logo" />
+</p>
+
+<h1 align="center">ParkPin — Find My Car 🚗📍</h1>
 
 **Ever park your car and forget where you left it?**  
 **ParkPin** is a lightweight, ad-free Android & web app that saves your exact parking spot in one tap—complete with the **street & building address**, **parking time**, **floor/zone**, **spot photo**, and **meter timer**—and lets you navigate back using **any map app** on your phone.
