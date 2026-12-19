@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0f19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <title>ParkPin — Find My Car</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">P</div>
+        <div>
+          <h1>ParkPin</h1>
+          <p class="subtitle">Never lose your car again</p>
+        </div>
+      </div>
+      <span id="status-pill" class="status-pill status-idle">No car saved</span>
+    </header>
+
+    <main class="content">
+      <!-- Primary Action Card (Empty State) -->
+      <section id="empty-state" class="card hero-card">
+        <div class="car-badge" aria-hidden="true">🚗</div>
+        <h2>Ready to park?</h2>
+        <p class="muted">
+          Tap once when you leave your car. We’ll lock your GPS spot, floor note, photo, and meter timer.
+        </p>
+
+        <button id="save-car-btn" class="btn btn-primary btn-xl">
+          <span class="btn-icon">📍</span>
+          <span>Save My Car</span>
+        </button>
+
+        <button id="demo-save-btn" class="btn btn-ghost btn-sm">
+          Use Demo Location (if GPS is blocked)
+        </button>
+      </section>
+
+      <!-- Saved Car State -->
+      <section id="saved-state" class="card saved-card hidden">
+        <div class="saved-header">
+          <div>
+            <span class="label">CAR PARKED</span>
+            <h2 id="parked-ago">Just now</h2>
+          </div>
+          <button id="clear-car-btn" class="btn btn-ghost btn-danger-text btn-sm" title="Clear saved spot">
+            Clear
+          </button>
+        </div>
+
+        <div class="address-box">
+          <div class="row-between">
+            <span class="coord-label">STREET &amp; BUILDING</span>
+            <button id="refresh-addr-btn" class="btn-link hidden" type="button">Refresh</button>
+          </div>
+          <div id="address-text" class="address-value">Looking up address...</div>
+        </div>
+
+        <div class="coords-box">
+          <div class="coord-item">
+            <span class="coord-label">Coordinates</span>
+            <span id="coords-text" class="coord-value">--</span>
+          </div>
+          <div class="coord-item">
+            <span class="coord-label">Accuracy</span>
+            <span id="accuracy-text" class="coord-value">--</span>
+          </div>
+        </div>
+
+        <!-- Find My Car CTA -->
+        <div class="action-stack">
+          <button id="find-car-btn" type="button" class="btn btn-success btn-xl">
+            <span class="btn-icon">🧭</span>
+            <span>Find My Car</span>
+          </button>
+          <p class="helper-hint">Lets you choose any map app installed on your phone (Waze, Google Maps, etc.)</p>
+        </div>
+
+        <!-- Optional Details: Floor / Note / Photo / Timer -->
+        <div class="extras-section">
+          <div class="extra-block">
+            <label class="field-label">Floor / Zone</label>
+            <div class="pill-group" id="zone-pills">
+              <button type="button" class="zone-pill" data-zone="Street">Street</button>
+              <button type="button" class="zone-pill" data-zone="G">G</button>
+              <button type="button" class="zone-pill" data-zone="B1">B1</button>
+              <button type="button" class="zone-pill" data-zone="B2">B2</button>
+              <button type="button" class="zone-pill" data-zone="L1">L1</button>
+              <button type="button" class="zone-pill" data-zone="L2">L2</button>
+            </div>
+          </div>
+
+          <div class="extra-block">
+            <label for="note-input" class="field-label">Spot Note (pillar, row, landmark)</label>
+            <input id="note-input" type="text" class="text-input" placeholder="e.g., Pillar 4B near elevator" maxlength="80" />
+          </div>
+
+          <div class="extra-block">
+            <div class="row-between">
+              <label class="field-label">Parking Timer</label>
+              <span id="timer-display" class="timer-display hidden">00:00</span>
+            </div>
+            <div class="pill-group" id="timer-pills">
+              <button type="button" class="timer-pill" data-mins="30">30m</button>
+              <button type="button" class="timer-pill" data-mins="60">1h</button>
+              <button type="button" class="timer-pill" data-mins="120">2h</button>
+              <button type="button" class="timer-pill" data-mins="240">4h</button>
+              <button type="button" class="timer-pill timer-clear hidden" id="clear-timer-btn">Off</button>
+            </div>
+          </div>
+
+          <div class="extra-block">
+            <label class="field-label">Spot Photo (helpful in garages)</label>
+            <div class="photo-row">
+              <label for="photo-input" class="btn btn-secondary btn-sm file-label">
+                📷 Snap / Upload Photo
+              </label>
+              <input id="photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
+              <button id="remove-photo-btn" class="btn btn-ghost btn-sm hidden">Remove</button>
+            </div>
+            <img id="photo-preview" class="photo-preview hidden" alt="Saved parking spot" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Parking History -->
+      <section id="history-section" class="card history-card hidden">
+        <div class="row-between">
+          <div>
+            <span class="label">HISTORY</span>
+            <h3 class="history-title">Past Parking Spots</h3>
+          </div>
+          <button id="clear-history-btn" type="button" class="btn btn-ghost btn-danger-text btn-sm">
+            Clear All
+          </button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </section>
+
+      <!--Toast / Feedback-->
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

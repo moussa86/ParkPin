@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ParkPin</string>
+    <string name="title_activity_main">ParkPin</string>
+    <string name="package_name">com.parkpin.app</string>
+    <string name="custom_url_scheme">com.parkpin.app</string>
+</resources>
