@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" alt="ParkPin Logo" />
+  <img src="screenshots/parkpin-logo.png" width="110" alt="ParkPin Logo" />
 </p>
 
 <h1 align="center">ParkPin — Find My Car 🚗📍</h1>
