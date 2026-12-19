@@ -2,7 +2,9 @@
 
 A lightweight, ad-free Android & web app to save where you parked your car and navigate back to it using any map app on your phone.
 
-![ParkPin Android App](screenshots/parkpin-app.png)
+| Saved Car & Address | Choose Any Map App |
+| :---: | :---: |
+| <img src="screenshots/parkpin-app.png" width="280" alt="ParkPin Saved Car Screen" /> | <img src="screenshots/parkpin-maps.png" width="280" alt="ParkPin Map App Chooser" /> |
 
 ## Features
 
